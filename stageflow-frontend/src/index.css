@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* Dark-mode utilities follow the navbar toggle (data-theme), not the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* =====================================================================
+   THEME TOKENS: "Emerald gala"
+   Dark  = deep emerald with champagne, black-tie evening
+   Light = pearl white with emerald ink and champagne details
+   Every color in the app comes from these variables, so both modes
+   share one set of components.
+   ===================================================================== */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1512;
+  --surface: #10201b;
+  --surface-2: #152a23;
+  --line: #1f3a31;          /* card / input borders */
+  --line-soft: #172d26;     /* dividers inside cards */
+  --fg: #eff4f1;
+  --muted: #93aba2;
+  --faint: #66827a;
+  --accent: #e8d3a2;        /* links, focus, selected */
+  --accent-soft: rgba(232, 211, 162, 0.13);
+  --on-accent: #1e1a0e;
+  --highlight: #e8d3a2;     /* logo, stage, ticket stubs */
+  --on-highlight: #1e1a0e;
+  --chip: #163028;          /* calendar blocks, quiet tags */
+  --on-chip: #e8d3a2;
+  --btn-bg: #e8d3a2;
+  --btn-fg: #1e1a0e;
+  --btn-bg-hover: #f2e3bf;
+  --danger: #ff9a8f;
+  --danger-soft: rgba(255, 154, 143, 0.12);
+  --success: #86dcb0;
+  --success-soft: rgba(134, 220, 176, 0.12);
+  --warning: #f0c96a;
+  --warning-soft: rgba(240, 201, 106, 0.13);
+  --seat-free: #163028;
+  --seat-free-fg: #cfded7;
+  --seat-free-line: transparent;
+  --seat-taken: #0d1b17;
+  --seat-taken-fg: #3f5a51;
+  --seat-held: rgba(240, 201, 106, 0.16);
+  --seat-held-fg: #f0c96a;
+  --seat-pick: #e8d3a2;
+  --seat-pick-fg: #1e1a0e;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --card-shadow: none;
+  --card-shadow-hover: 0 0 0 1px #2c4d42, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --font-display: "Cormorant Garamond", "Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 700;
+  --display-case: none;
+  --display-tracking: -0.01em;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f7f2;
+  --surface: #ffffff;
+  --surface-2: #eff1ea;
+  --line: #dfe2d7;
+  --line-soft: #ebede5;
+  --fg: #0f2a22;
+  --muted: #5e736b;
+  --faint: #98a9a1;
+  --accent: #0f5d46;
+  --accent-soft: #e1efe9;
+  --on-accent: #ffffff;
+  --highlight: #e2c88c;
+  --on-highlight: #0f2a22;
+  --chip: #f1ead6;
+  --on-chip: #6e5a24;
+  --btn-bg: #0f5d46;
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #147257;
+  --danger: #b42335;
+  --danger-soft: #fbe4e7;
+  --success: #1e7a4c;
+  --success-soft: #e1f3e8;
+  --warning: #8a5a00;
+  --warning-soft: #fbefd3;
+  --seat-free: #ffffff;
+  --seat-free-fg: #1f3a31;
+  --seat-free-line: #cfd7cd;
+  --seat-taken: #e5e9e1;
+  --seat-taken-fg: #a8b5ae;
+  --seat-held: #fbefd3;
+  --seat-held-fg: #8a5a00;
+  --seat-pick: #0f5d46;
+  --seat-pick-fg: #ffffff;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --card-shadow: 0 1px 2px rgba(15, 42, 34, 0.05), 0 6px 20px rgba(15, 42, 34, 0.05);
+  --card-shadow-hover: 0 2px 4px rgba(15, 42, 34, 0.06), 0 14px 32px rgba(15, 42, 34, 0.1);
+  --font-display: "Cormorant Garamond", "Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 700;
+  --display-case: none;
+  --display-tracking: -0.01em;
+}
+
+/* Make the tokens available as Tailwind utilities: bg-surface, text-muted, border-line ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-chip: var(--chip);
+  --color-on-chip: var(--on-chip);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--faint);
+  }
+}
+
+@layer components {
+  /* Headlines: Cormorant Garamond serif in both modes */
+  .display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    text-transform: var(--display-case);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.08;
+    /* Even-height digits: seat numbers and stats stay easy to read.
+       Set through Tailwind's variable so it combines with tabular-nums. */
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: var(--tw-numeric-figure) var(--tw-numeric-spacing,);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .page {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2.5rem 1rem 4rem;
+  }
+  @media (min-width: 640px) {
+    .page { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .page { padding-inline: 2rem; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+  }
+  .card-flat {
+    background: var(--surface);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .card-hover {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card-hover:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: var(--border-w) solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-lg { min-height: 3rem; padding: 0.75rem 1.25rem; font-size: 0.95rem; }
+  .btn-sm { min-height: 2rem; padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+  .btn-primary:hover:not(:disabled) { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+  .btn-secondary { background: var(--surface); color: var(--fg); border-color: var(--line); }
+  .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+  .btn-ghost { background: transparent; color: var(--fg); }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface-2); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+  .btn-danger:hover:not(:disabled) { border-color: var(--danger); }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: var(--radius);
+    color: var(--muted); transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover { background: var(--surface-2); color: var(--fg); }
+
+  /* Forms */
+  .label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--fg); margin-bottom: 0.375rem; }
+  .hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.375rem; }
+  .input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.875rem;
+    background: var(--surface);
+    color: var(--fg);
+    border: var(--border-w) solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    padding: 0.2rem 0.55rem; border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .badge-highlight { background: var(--highlight); color: var(--on-highlight); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .badge-warning { background: var(--warning-soft); color: var(--warning); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+  /* Alerts */
+  .alert { padding: 0.75rem 1rem; border-radius: var(--radius); font-size: 0.85rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+  .alert-danger { background: var(--danger-soft); color: var(--danger); }
+  .alert-success { background: var(--success-soft); color: var(--success); }
+  .alert-warning { background: var(--warning-soft); color: var(--warning); }
+
+  .link { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .link:hover { text-decoration: underline; }
+
+  /* Seats */
+  .seat {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.25rem; height: 2.25rem; border-radius: 8px;
+    font-size: 0.68rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    border: var(--border-w) solid var(--seat-free-line);
+    background: var(--seat-free); color: var(--seat-free-fg);
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+  @media (min-width: 640px) {
+    .seat { width: 2.6rem; height: 2.6rem; font-size: 0.72rem; }
+  }
+  .seat:not(:disabled):hover { transform: translateY(-2px); border-color: var(--accent); }
+  .seat-taken { background: var(--seat-taken); color: var(--seat-taken-fg); border-color: transparent; cursor: not-allowed; }
+  .seat-held { background: var(--seat-held); color: var(--seat-held-fg); border-color: transparent; cursor: not-allowed; }
+  .seat-picked { background: var(--seat-pick); color: var(--seat-pick-fg); border-color: var(--line); }
+
+  /* Ticket with a perforated stub */
+  .ticket-perf {
+    border-left: 2px dashed var(--line);
+    position: relative;
+  }
+
+  /* Tables */
+  .table { width: 100%; font-size: 0.875rem; }
+  .table th { text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0.75rem 1rem; border-bottom: var(--border-w) solid var(--line); }
+  .table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  .table tr:last-child td { border-bottom: none; }
+  .table tbody tr:hover { background: var(--surface-2); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; border: 2px solid var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

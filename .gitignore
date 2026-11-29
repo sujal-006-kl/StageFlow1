@@ -1,0 +1,98 @@
+# ==============================================================================
+# StageFlow - Monorepo Global .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Java & Maven Build Artifacts
+# ------------------------------------------------------------------------------
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Do NOT ignore Maven wrapper configuration or wrapper binaries needed for reproducible builds
+!.mvn/wrapper/maven-wrapper.properties
+!.mvn/wrapper/maven-wrapper.jar
+
+# ------------------------------------------------------------------------------
+# Node.js & Frontend Build Artifacts
+# ------------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+*.local
+
+# Node Package Manager Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------------------------------------------
+# IDEs & Editor Configuration
+# ------------------------------------------------------------------------------
+# Eclipse & Spring Tool Suite (STS)
+.classpath
+**/.classpath
+.project
+**/.project
+.settings/
+**/.settings/
+.apt_generated/
+.factorypath
+.springBeans
+.sts4-cache/
+
+# IntelliJ IDEA
+.idea/
+**/.idea/
+*.iml
+*.iws
+*.ipr
+out/
+**/out/
+
+# Visual Studio Code
+.vscode/
+**/.vscode/
+!.vscode/extensions.json
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+nbdist/
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secrets
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------------------------
+# Log Files & Temporary Files
+# ------------------------------------------------------------------------------
+*.log
+logs/
+**/logs/
+*.tmp
+*.temp
+
+# ------------------------------------------------------------------------------
+# Operating System Artifacts
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
